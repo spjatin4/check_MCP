@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: bronze_raw
+    database: "{{ env_var('SNOWFLAKE_DATABASE', 'POC_BANK_DATA') }}"
+    schema: bronze_raw
+    tables:
+      - name: customer
+      - name: accounts_individual
+      - name: transaction_atm
+      - name: transactions

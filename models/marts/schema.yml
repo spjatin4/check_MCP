@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: agg_transaction_summary
+    description: "Gold-layer aggregate of transaction volume and value, grouped by transaction type, account type, currency, and location."
+    columns:
+      - name: transaction_type
+        tests:
+          - not_null
+      - name: account_type
+        tests:
+          - not_null
+      - name: currency
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['IDR', 'USD', 'SGD']
+      - name: total_amount
+        tests:
+          - not_null
+      - name: transaction_count
+        tests:
+          - not_null
